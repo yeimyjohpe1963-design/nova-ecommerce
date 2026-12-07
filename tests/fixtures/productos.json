@@ -1,0 +1,23 @@
+{
+  "products": [
+    {
+      "id": 101,
+      "title": "Auriculares NOVA",
+      "description": "Auriculares de prueba para la suite de Playwright.",
+      "category": "mobile-accessories",
+      "price": 10.5,
+      "thumbnail": "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+    },
+    {
+      "id": 102,
+      "title": "Teclado NOVA",
+      "description": "Teclado de prueba para la suite de Playwright.",
+      "category": "mobile-accessories",
+      "price": 20.25,
+      "thumbnail": "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+    }
+  ],
+  "total": 2,
+  "skip": 0,
+  "limit": 0
+}
