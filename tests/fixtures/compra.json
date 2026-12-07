@@ -1,0 +1,16 @@
+{
+  "id": 900,
+  "userId": 1,
+  "products": [
+    {
+      "id": 101,
+      "title": "Auriculares NOVA",
+      "price": 10.5,
+      "quantity": 1,
+      "total": 10.5
+    }
+  ],
+  "total": 10.5,
+  "totalProducts": 1,
+  "totalQuantity": 1
+}
