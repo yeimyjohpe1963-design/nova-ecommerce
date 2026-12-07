@@ -12,7 +12,7 @@ export function useCatalogoCompra({ categoria, q, pagina }) {
         const ruta = categorias[categoria] ? `/products/category/${categorias[categoria]}` : '/products';
         const url = new URL(ruta, import.meta.env.VITE_CHECKOUT_API_URL);
         url.searchParams.set('limit', '0');
-        url.searchParams.set('select', 'id,title,price,thumbnail,brand,description,category'); //solo se piden los campos que se usan
+        url.searchParams.set('select', 'id,title,price,thumbnail,brand,description,category,rating,stock');
         const r = await fetch(url, { signal: controller.signal });
         if (!r.ok) throw new Error(`No se pudo cargar el catálogo (${r.status}).`);
         const data = await r.json();

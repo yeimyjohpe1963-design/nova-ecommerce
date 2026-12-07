@@ -13,7 +13,7 @@ Datos desde [DummyJSON](https://dummyjson.com), una API educativa: las escritura
     src/
     ├── app/          rutas y proveedores
     ├── components/   interfaz compartida
-    ├── features/     catalogo, carrito, checkout, detalle, cuenta
+    ├── features/     catalogo, carrito, checkout, detalle, cuenta, favoritos, comparador
     ├── services/     cliente HTTP
     ├── types/        contratos compartidos (JSDoc)
     └── styles/       estilos de la tienda
@@ -25,6 +25,7 @@ Datos desde [DummyJSON](https://dummyjson.com), una API educativa: las escritura
 - `src/services/productosService.js`: `obtenerProductos({ q, limit, skip, signal })`.
 - `src/features/catalogo/useCatalogo.js`: `useCatalogo({ q, pagina })` devuelve
   `{ productos, total, cargando, error, reintentar, limit }`.
+- `src/features/comparador/useComparador.js`: estado compartido en memoria para comparar hasta 3 productos (`seleccionados`, `cantidad`, `menorPrecio`, `mayorCalificacion`, `avisoLimite`, `agregar`, `retirar`, `alternar`, `limpiar`). Documentación y registro de los 8 casos manuales en [docs/comparador.md](docs/comparador.md).
 
 ## Cómo colaborar
 
