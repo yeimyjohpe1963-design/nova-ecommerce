@@ -1,5 +1,6 @@
 import { formatearUSD } from "../utils/formato";
 import { useFavoritos } from "../features/favoritos/favoritosContext.jsx";
+import BotonComparar from "../features/comparador/BotonComparar";
 
 export default function ProductoCard({
   producto,
@@ -64,6 +65,13 @@ export default function ProductoCard({
       </div>
 
       <div className="producto-card__cuerpo">
+        {typeof producto.rating === 'number' && (
+          <div className="producto-card__meta">
+            <span>{producto.category}</span>
+            <span>★ {producto.rating}</span>
+          </div>
+        )}
+
         <h3 className="producto-card__titulo">
           {producto.title}
         </h3>
@@ -85,6 +93,8 @@ export default function ProductoCard({
             Añadir
           </button>
         )}
+
+        <BotonComparar producto={producto} />
       </div>
     </article>
   );

@@ -9,22 +9,26 @@ import BolsaCompra from '../features/checkout/BolsaCompra';
 import { useFavoritos } from '../features/favoritos/favoritosContext.jsx';
 import Cuenta from '../features/cuenta/Cuenta.jsx';
 import { useSesion } from '../features/cuenta/useSesion';
+import BarraComparador from '../features/comparador/BarraComparador';
 import '../styles/catalogo.css';
 import '../styles/carrito.css';
 import '../features/favoritos/favoritos.css';
+import '../features/comparador/comparador.css';
 
 // Vistas que no salen al entrar: se descargan solo cuando se abren.
 const Checkout = lazy(() => import('../features/checkout/Checkout'));
 const ProductoIndividual = lazy(() => import('../features/productoIndividual/productoIndividual.jsx'));
 const Favoritos = lazy(() => import('../features/favoritos/favoritos.jsx'));
 const RegistroMediciones = lazy(() => import('../features/mediciones/RegistroMediciones.jsx'));
+const PanelComparador = lazy(() => import('../features/comparador/PanelComparador'));
 
-const RUTAS = { catalogo: '/', favoritos: '/favoritos', cuenta: '/cuenta', mediciones: '/mediciones' };
+const RUTAS = { catalogo: '/', favoritos: '/favoritos', cuenta: '/cuenta', mediciones: '/mediciones', comparador: '/comparador' };
 
 function vistaDeRuta(ruta) {
   if (ruta === RUTAS.favoritos) return 'favoritos';
   if (ruta === RUTAS.cuenta) return 'cuenta';
   if (ruta === RUTAS.mediciones) return 'mediciones';
+  if (ruta === RUTAS.comparador) return 'comparador';
   return 'catalogo';
 }
 
@@ -105,6 +109,12 @@ export default function AppCompra() {
     if (comprando) return;
     cerrarCarrito();
     irColeccion('cuenta');
+  }
+
+  function abrirComparador() {
+    if (comprando) return;
+    cerrarCarrito();
+    irColeccion(vista === 'comparador' && !productoId ? 'catalogo' : 'comparador');
   }
 
   function volverCatalogo() {
@@ -214,6 +224,12 @@ export default function AppCompra() {
           </>
         }
       />
+      {!comprando && (
+        <BarraComparador
+          vistaActiva={vista === 'comparador' && !productoId}
+          onAbrirComparador={abrirComparador}
+        />
+      )}
       <Suspense fallback={<p className="cargando">Cargando…</p>}>
       {comprando && estadoSesion === 'autenticado' ? (
         <Checkout
@@ -233,6 +249,8 @@ export default function AppCompra() {
             <Favoritos onVerProducto={abrirProducto} onAnadido={abrirCarrito} />
           ) : vista === 'mediciones' ? (
             <RegistroMediciones />
+          ) : vista === 'comparador' ? (
+            <PanelComparador onExplorar={() => irColeccion('catalogo')} />
           ) : vista === 'cuenta' ? (
             <>
               {compraPendiente && estadoSesion !== 'autenticado' && (
