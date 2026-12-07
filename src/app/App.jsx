@@ -9,7 +9,7 @@ import CarritoContador from '../features/carrito/CarritoContador';
 import CarritoResumen from '../features/carrito/CarritoResumen';
 import ProductoIndividual from '../features/productoIndividual/productoIndividual.jsx';
 import Favoritos from '../features/favoritos/favoritos.jsx';
-import { useFavoritos } from '../features/favoritos/favoritosContext.jsx';
+import { useFavoritos } from '../features/favoritos/useFavoritos';
 import '../styles/catalogo.css';
 import '../styles/carrito.css';
 import '../features/favoritos/favoritos.css';

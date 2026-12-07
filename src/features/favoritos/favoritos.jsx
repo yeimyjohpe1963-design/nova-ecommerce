@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useCarrito } from '../carrito/useCarrito';
-import { useFavoritos } from './favoritosContext.jsx';
+import { useFavoritos } from './useFavoritos';
 import ProductoCard from '../../components/ProductoCard';
 import './favoritos.css';
 

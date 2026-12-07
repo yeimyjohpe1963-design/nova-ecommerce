@@ -6,7 +6,7 @@ import Buscador from '../features/catalogo/buscador';
 import Paginacion from '../features/catalogo/Paginacion';
 import CarritoContador from '../features/carrito/CarritoContador';
 import BolsaCompra from '../features/checkout/BolsaCompra';
-import { useFavoritos } from '../features/favoritos/favoritosContext.jsx';
+import { useFavoritos } from '../features/favoritos/useFavoritos';
 import Cuenta from '../features/cuenta/Cuenta.jsx';
 import { useSesion } from '../features/cuenta/useSesion';
 import BarraComparador from '../features/comparador/BarraComparador';
@@ -228,7 +228,18 @@ export default function AppCompra() {
         <BarraComparador
           vistaActiva={vista === 'comparador' && !productoId}
           onAbrirComparador={abrirComparador}
-        />
+        > 
+        <button
+            type="button"
+            className={`comparador-barra__enlace ${
+            vista === 'favoritos' && !productoId ? 'comparador-barra__enlace--activo' : ''
+            }`}
+            onClick={abrirFavoritos}
+            aria-current={vista === 'favoritos' && !productoId ? 'page' : undefined}
+          >
+            Favoritos ({cantidadFavoritos})
+          </button>
+        </BarraComparador>       
       )}
       <Suspense fallback={<p className="cargando">Cargando…</p>}>
       {comprando && estadoSesion === 'autenticado' ? (
