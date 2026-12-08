@@ -10,21 +10,25 @@ import { useFavoritos } from "../features/favoritos/useFavoritos";
 import Cuenta from "../features/cuenta/Cuenta.jsx";
 import { useSesion } from "../features/cuenta/useSesion";
 import BarraComparador from "../features/comparador/BarraComparador";
+import { useHistorial } from "../features/historial/useHistorial";
 import "../styles/catalogo.css";
 import "../styles/carrito.css";
 import "../features/favoritos/favoritos.css";
 import "../features/comparador/comparador.css";
+import "../features/historial/historial.css";
 
 // Vistas que no salen al entrar: se descargan solo cuando se abren.
 const Checkout = lazy(() => import("../features/checkout/Checkout"));
 const ProductoIndividual = lazy(() => import("../features/productoIndividual/productoIndividual.jsx"));
 const PanelFavoritos = lazy(() => import("../features/favoritos/PanelFavoritos.jsx"));
+const PanelHistorial = lazy(() => import("../features/historial/PanelHistorial.jsx"));
 const RegistroMediciones = lazy(() => import("../features/mediciones/RegistroMediciones.jsx"));
 const PanelComparador = lazy(() => import("../features/comparador/PanelComparador"));
 
 const RUTAS = {
   catalogo: "/",
   favoritos: "/favoritos",
+  historial: "/historial",
   cuenta: "/cuenta",
   mediciones: "/mediciones",
   comparador: "/comparador",
@@ -32,6 +36,7 @@ const RUTAS = {
 
 function vistaDeRuta(ruta) {
   if (ruta === RUTAS.favoritos) return "favoritos";
+  if (ruta === RUTAS.historial) return "historial";
   if (ruta === RUTAS.cuenta) return "cuenta";
   if (ruta === RUTAS.mediciones) return "mediciones";
   if (ruta === RUTAS.comparador) return "comparador";
@@ -52,6 +57,7 @@ export default function AppCompra() {
     estadoAlmacenamiento: estadoFavoritos,
     descartarAviso: descartarAvisoFavoritos,
   } = useFavoritos();
+  const { historial } = useHistorial();
   const { estado: estadoSesion, usuario, verificarSesion } = useSesion();
   // true cuando alguien intentó comprar sin sesión y lo mandamos a iniciarla
   const [compraPendiente, setCompraPendiente] = useState(false);
@@ -112,6 +118,12 @@ export default function AppCompra() {
     if (comprando) return;
     cerrarCarrito();
     irColeccion(vista === "favoritos" && !productoId ? "catalogo" : "favoritos");
+  }
+
+  function abrirHistorial() {
+    if (comprando) return;
+    cerrarCarrito();
+    irColeccion(vista === "historial" && !productoId ? "catalogo" : "historial");
   }
 
   function abrirMediciones() {
@@ -221,6 +233,28 @@ export default function AppCompra() {
               <span>Favoritos</span>
               <span className="favoritos-boton__numero">{cantidadFavoritos}</span>
             </button>
+
+            <button
+              type="button"
+              className={`favoritos-boton ${vista === "historial" && !productoId && !comprando ? "favoritos-boton--activo" : ""}`}
+              onClick={abrirHistorial}
+              disabled={comprando}
+              aria-label={`Ver historial, ${historial.length} productos`}
+            >
+              <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
+                <path
+                  d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Historial</span>
+              <span className="favoritos-boton__numero">{historial.length}</span>
+            </button>
+
             <button
               type="button"
               className={`favoritos-boton ${vista === "cuenta" && !productoId && !comprando ? "favoritos-boton--activo" : ""}`}
@@ -240,6 +274,7 @@ export default function AppCompra() {
               </svg>
               <span>{estadoSesion === "autenticado" ? usuario.nombre.split(" ")[0] : "Cuenta"}</span>
             </button>
+
             <CarritoContador
               onAbrir={() => {
                 if (!comprando) abrirCarrito();
@@ -297,9 +332,17 @@ export default function AppCompra() {
         ) : (
           <main className="tienda">
             {productoId ? (
-              <ProductoIndividual id={productoId} onVolver={volverCatalogo} onAnadido={abrirCarrito} />
+              <ProductoIndividual
+                id={productoId}
+                catalogo={productos}
+                onVerProducto={abrirProducto}
+                onVolver={volverCatalogo}
+                onAnadido={abrirCarrito}
+              />
             ) : vista === "favoritos" ? (
               <PanelFavoritos onVerProducto={abrirProducto} onExplorar={() => irColeccion("catalogo")} />
+            ) : vista === "historial" ? (
+              <PanelHistorial onVerProducto={abrirProducto} onExplorar={() => irColeccion("catalogo")} />
             ) : vista === "mediciones" ? (
               <RegistroMediciones />
             ) : vista === "comparador" ? (

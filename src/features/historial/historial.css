@@ -1,0 +1,251 @@
+.historial-panel,
+.favoritos-panel {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  color: var(--nova-texto, #1c1f26);
+  font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+/* Cabecera del historial */
+.historial-panel__cabecera,
+.favoritos-panel__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--nova-borde, #e3e5ea);
+}
+
+.historial-panel__cabecera h2,
+.favoritos-panel__cabecera h2 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--nova-oscuro, #161a23);
+}
+
+.historial-panel__cabecera p,
+.favoritos-panel__cabecera p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #5b6475;
+}
+
+/* Botón "Borrar historial" (mismo patrón que .carrito__vaciar) */
+.historial-panel__limpiar,
+.favoritos-panel__limpiar {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--nova-borde, #e3e5ea);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--nova-naranja, #ff5a1f);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.historial-panel__limpiar:hover,
+.favoritos-panel__limpiar:hover {
+  background: var(--nova-naranja, #ff5a1f);
+  border-color: var(--nova-naranja, #ff5a1f);
+  color: #fff;
+}
+
+.historial-panel__limpiar:focus-visible,
+.favoritos-panel__limpiar:focus-visible {
+  outline: 2px solid var(--nova-oscuro, #161a23);
+  outline-offset: 2px;
+}
+
+/* Estado vacío (mismo patrón que .catalogo-estado y .carrito__vacio) */
+.historial-panel .estado-vacio,
+.favoritos-panel .estado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 3.25rem 1.5rem;
+  text-align: center;
+  background: var(--nova-gris, #f1f2f5);
+  border: 1px solid var(--nova-borde, #e3e5ea);
+  border-radius: 10px;
+}
+
+.historial-panel .estado-vacio p,
+.favoritos-panel .estado-vacio p {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 1.05rem;
+  color: #5b6475;
+}
+
+.historial-panel .estado-vacio button,
+.favoritos-panel .estado-vacio button {
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--nova-naranja, #ff5a1f);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.historial-panel .estado-vacio button:hover,
+.favoritos-panel .estado-vacio button:hover {
+  background: #e64a19;
+}
+
+.historial-panel .estado-vacio button:focus-visible,
+.favoritos-panel .estado-vacio button:focus-visible {
+  outline: 2px solid var(--nova-oscuro, #161a23);
+  outline-offset: 2px;
+}
+
+/* Tarjetas dentro del historial y relacionados */
+.historial-panel .producto-card,
+.favoritos-panel .producto-card,
+.producto-relacionados .producto-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--nova-borde, #e3e5ea);
+  border-radius: 10px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.historial-panel .producto-card:hover,
+.favoritos-panel .producto-card:hover,
+.producto-relacionados .producto-card:hover {
+  border-color: var(--nova-oscuro, #161a23);
+}
+
+.historial-panel .producto-card__imagen,
+.favoritos-panel .producto-card__imagen,
+.producto-relacionados .producto-card__imagen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--nova-gris, #f1f2f5);
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+.historial-panel .producto-card__contenido,
+.favoritos-panel .producto-card__contenido,
+.producto-relacionados .producto-card__contenido {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.45rem;
+  padding: 1rem;
+}
+
+.historial-panel .producto-card__categoria,
+.favoritos-panel .producto-card__categoria,
+.producto-relacionados .producto-card__categoria {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5b6475;
+}
+
+.historial-panel .producto-card__contenido h3,
+.favoritos-panel .producto-card__contenido h3,
+.producto-relacionados .producto-card__contenido h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--nova-oscuro, #161a23);
+}
+
+.historial-panel .producto-card__precio,
+.favoritos-panel .producto-card__precio,
+.producto-relacionados .producto-card__precio {
+  margin: 0.15rem 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--nova-texto, #1c1f26);
+}
+
+.historial-panel .producto-card__contenido button,
+.favoritos-panel .producto-card__contenido button,
+.producto-relacionados .producto-card__contenido button {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--nova-oscuro, #161a23);
+  border-radius: 6px;
+  background: var(--nova-oscuro, #161a23);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.historial-panel .producto-card__contenido button:hover,
+.favoritos-panel .producto-card__contenido button:hover,
+.producto-relacionados .producto-card__contenido button:hover {
+  background: var(--nova-naranja, #ff5a1f);
+  border-color: var(--nova-naranja, #ff5a1f);
+}
+
+.historial-panel .producto-card__contenido button:focus-visible,
+.favoritos-panel .producto-card__contenido button:focus-visible,
+.producto-relacionados .producto-card__contenido button:focus-visible {
+  outline: 2px solid var(--nova-naranja, #ff5a1f);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Sección de Productos Relacionados en ProductoIndividual
+   ========================================================================== */
+
+.producto-relacionados {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--nova-borde, #e3e5ea);
+}
+
+.producto-relacionados h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--nova-oscuro, #161a23);
+}
+
+.producto-relacionados > p {
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  color: #5b6475;
+  background: var(--nova-gris, #f1f2f5);
+  border: 1px solid var(--nova-borde, #e3e5ea);
+  border-radius: 8px;
+}
+
+/* Responsivo */
+@media (max-width: 700px) {
+  .historial-panel__cabecera h2,
+  .favoritos-panel__cabecera h2 {
+    font-size: 1.625rem;
+  }
+}

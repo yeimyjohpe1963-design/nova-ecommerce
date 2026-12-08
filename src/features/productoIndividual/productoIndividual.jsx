@@ -2,15 +2,28 @@ import { useEffect, useState } from 'react';
 import { formatearUSD } from '../../utils/formato';
 import { useCarrito } from '../carrito/useCarrito';
 import BotonFavorito from '../favoritos/BotonFavorito';
+import { useHistorial } from '../historial/useHistorial';
 import './productoIndividual.css';
 
-export default function ProductoIndividual({ id, onVolver, onAnadido }) {
+export default function ProductoIndividual({
+  id,
+  catalogo = [],
+  onVerProducto,
+  onVolver,
+  onAnadido,
+}) {
   const [producto, setProducto] = useState(null);
   const [imagenSeleccionada, setImagenSeleccionada] = useState('');
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
-
+  const { registrarVisita } = useHistorial();
   const { anadir } = useCarrito();
+
+  useEffect(() => {
+    if (!cargando && !error && producto) {
+      registrarVisita(producto);
+    }
+  }, [producto, cargando, error, registrarVisita]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -75,6 +88,11 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
   const imagenes = producto.images?.length
     ? producto.images
     : [producto.thumbnail];
+
+  // Estado derivado: misma categoría, distinto ID, orden original del catálogo, máx 3
+  const relacionados = (catalogo || [])
+    .filter((item) => item.category === producto.category && item.id !== producto.id)
+    .slice(0, 3);
 
   return (
     <main className="producto-individual">
@@ -162,6 +180,37 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="producto-relacionados" aria-label="Productos relacionados">
+        <h2>Productos relacionados</h2>
+
+        {relacionados.length === 0 ? (
+          <p>No hay otros productos relacionados disponibles en esta categoría.</p>
+        ) : (
+          <div className="catalogo-grid">
+            {relacionados.map((rel) => (
+              <article key={rel.id} className="producto-card">
+                <img
+                  src={rel.thumbnail}
+                  alt={rel.title}
+                  className="producto-card__imagen"
+                />
+                <div className="producto-card__contenido">
+                  <span className="producto-card__categoria">{rel.category}</span>
+                  <h3>{rel.title}</h3>
+                  <p className="producto-card__precio">{formatearUSD(rel.price)}</p>
+                  <button
+                    type="button"
+                    onClick={() => onVerProducto?.(rel)}
+                  >
+                    Ver detalle
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );
