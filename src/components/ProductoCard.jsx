@@ -1,5 +1,5 @@
 import { formatearUSD } from "../utils/formato";
-import { useFavoritos } from "../features/favoritos/favoritosContext.jsx";
+import BotonFavorito from "../features/favoritos/BotonFavorito";
 import BotonComparar from "../features/comparador/BotonComparar";
 
 export default function ProductoCard({
@@ -8,14 +8,6 @@ export default function ProductoCard({
   onVerProducto,
   prioritaria
 }) {
-  const { esFavorito, alternarFavorito } = useFavoritos();
-  const favorito = esFavorito(producto.id);
-
-  const manejarFavorito = (e) => {
-    e.stopPropagation();
-    alternarFavorito(producto);
-  };
-
   return (
     <article
       className="producto-card"
@@ -23,6 +15,7 @@ export default function ProductoCard({
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           onVerProducto?.(producto);
@@ -38,30 +31,7 @@ export default function ProductoCard({
           loading={prioritaria ? 'eager' : 'lazy'}
           fetchPriority={prioritaria ? 'high' : 'auto'}
         />
-
-        <button
-          type="button"
-          className={`producto-card__favorito ${
-            favorito ? 'producto-card__favorito--activo' : ''
-          }`}
-          onClick={manejarFavorito}
-          aria-label={
-            favorito
-              ? `Quitar ${producto.title} de favoritos`
-              : `Agregar ${producto.title} a favoritos`
-          }
-          aria-pressed={favorito}
-        >
-          <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
-            <path
-              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
-              fill={favorito ? "currentColor" : "none"}
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
+        <BotonFavorito producto={producto}  />
       </div>
 
       <div className="producto-card__cuerpo">

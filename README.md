@@ -26,6 +26,7 @@ Datos desde [DummyJSON](https://dummyjson.com), una API educativa: las escritura
 - `src/features/catalogo/useCatalogo.js`: `useCatalogo({ q, pagina })` devuelve
   `{ productos, total, cargando, error, reintentar, limit }`.
 - `src/features/comparador/useComparador.js`: estado compartido en memoria para comparar hasta 3 productos (`seleccionados`, `cantidad`, `menorPrecio`, `mayorCalificacion`, `avisoLimite`, `agregar`, `retirar`, `alternar`, `limpiar`). Documentación y registro de los 8 casos manuales en [docs/comparador.md](docs/comparador.md).
+- `src/features/favoritos/useFavoritos.js`: estado compartido con persistencia local validada bajo la clave `nova-ecommerce:favoritos:v1` (`favoritos`, `cantidad`, `estadoAlmacenamiento`, `aviso`, `esFavorito`, `agregar`, `retirar`, `alternar`, `vaciar`, `descartarAviso`). Documentación, simulación de fallos y registro de los 9 casos en [docs/favoritos.md](docs/favoritos.md).
 
 ## Cómo colaborar
 

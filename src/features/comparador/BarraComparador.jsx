@@ -3,6 +3,7 @@ import { useComparador } from './useComparador';
 export default function BarraComparador({
   vistaActiva = false,
   onAbrirComparador,
+  children= null
 }) {
   const { cantidad, limite, avisoLimite } = useComparador();
 
@@ -20,6 +21,7 @@ export default function BarraComparador({
           >
             Comparador ({cantidad}/{limite})
           </button>
+          {children}
         </div>
       </section>
 
