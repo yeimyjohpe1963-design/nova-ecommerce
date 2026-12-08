@@ -1,22 +1,22 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-import Navbar from '../components/Navbar';
-import CatalogoVista from '../features/catalogo/CatalogoVista';
-import { useCatalogo } from '../features/catalogo/useCatalogo';
-import Buscador from '../features/catalogo/buscador';
-import Paginacion from '../features/catalogo/Paginacion';
-import CarritoContador from '../features/carrito/CarritoContador';
-import CarritoResumen from '../features/carrito/CarritoResumen';
-import ProductoIndividual from '../features/productoIndividual/productoIndividual.jsx';
-import PanelFavoritos from '../features/favoritos/PanelFavoritos.jsx';
-import { useFavoritos } from '../features/favoritos/useFavoritos';
-import '../styles/catalogo.css';
-import '../styles/carrito.css';
-import '../features/favoritos/favoritos.css';
+import Navbar from "../components/Navbar";
+import CatalogoVista from "../features/catalogo/CatalogoVista";
+import { useCatalogo } from "../features/catalogo/useCatalogo";
+import Buscador from "../features/catalogo/buscador";
+import Paginacion from "../features/catalogo/Paginacion";
+import CarritoContador from "../features/carrito/CarritoContador";
+import CarritoResumen from "../features/carrito/CarritoResumen";
+import ProductoIndividual from "../features/productoIndividual/productoIndividual.jsx";
+import PanelFavoritos from "../features/favoritos/PanelFavoritos.jsx";
+import { useFavoritos } from "../features/favoritos/useFavoritos";
+import "../styles/catalogo.css";
+import "../styles/carrito.css";
+import "../features/favoritos/favoritos.css";
 
 function App() {
-  const [texto, setTexto] = useState('');
-  const [consulta, setConsulta] = useState('');
+  const [texto, setTexto] = useState("");
+  const [consulta, setConsulta] = useState("");
   const [pagina, setPagina] = useState(1);
 
   const [carritoAbierto, setCarritoAbierto] = useState(false);
@@ -25,31 +25,22 @@ function App() {
 
   const { cantidadFavoritos } = useFavoritos();
 
-  const [vista, setVista] = useState(
-    window.location.pathname === '/favoritos' ? 'favoritos' : 'catalogo'
-  );
+  const [vista, setVista] = useState(window.location.pathname === "/favoritos" ? "favoritos" : "catalogo");
 
-  const [vistaAnterior, setVistaAnterior] = useState('catalogo');
+  const [vistaAnterior, setVistaAnterior] = useState("catalogo");
 
   useEffect(() => {
     if (!carritoAbierto) return;
 
     const alPulsar = (e) => {
-      if (e.key === 'Escape') setCarritoAbierto(false);
+      if (e.key === "Escape") setCarritoAbierto(false);
     };
 
-    document.addEventListener('keydown', alPulsar);
-    return () => document.removeEventListener('keydown', alPulsar);
+    document.addEventListener("keydown", alPulsar);
+    return () => document.removeEventListener("keydown", alPulsar);
   }, [carritoAbierto]);
 
-  const {
-    productos,
-    total,
-    cargando,
-    error,
-    reintentar,
-    limit,
-  } = useCatalogo({ q: consulta, pagina });
+  const { productos, total, cargando, error, reintentar, limit } = useCatalogo({ q: consulta, pagina });
 
   const buscar = (e) => {
     e.preventDefault();
@@ -58,15 +49,13 @@ function App() {
   };
 
   const limpiarBusqueda = () => {
-    setTexto('');
-    setConsulta('');
+    setTexto("");
+    setConsulta("");
     setPagina(1);
   };
 
   const [productoId, setProductoId] = useState(() => {
-    const coincidencia = window.location.pathname.match(
-      /^\/producto\/(\d+)\/?$/
-    );
+    const coincidencia = window.location.pathname.match(/^\/producto\/(\d+)\/?$/);
 
     return coincidencia ? coincidencia[1] : null;
   });
@@ -80,50 +69,44 @@ function App() {
       setProductoId(coincidencia ? coincidencia[1] : null);
 
       if (!coincidencia) {
-        setVista(ruta === '/favoritos' ? 'favoritos' : 'catalogo');
+        setVista(ruta === "/favoritos" ? "favoritos" : "catalogo");
       }
     };
 
-    window.addEventListener('popstate', sincronizarRuta);
+    window.addEventListener("popstate", sincronizarRuta);
 
     return () => {
-      window.removeEventListener('popstate', sincronizarRuta);
+      window.removeEventListener("popstate", sincronizarRuta);
     };
   }, []);
 
   const abrirProducto = (producto) => {
     setVistaAnterior(vista);
 
-    window.history.pushState(
-      {},
-      '',
-      `/producto/${producto.id}`
-    );
+    window.history.pushState({}, "", `/producto/${producto.id}`);
 
     setProductoId(String(producto.id));
     window.scrollTo(0, 0);
   };
 
+  const abrirFavoritos = () => {
+    if (vista === "favoritos" && !productoId) {
+      window.history.pushState({}, "", "/");
+      setVista("catalogo");
+      setProductoId(null);
+    } else {
+      window.history.pushState({}, "", "/favoritos");
+      setProductoId(null);
+      setVista("favoritos");
+    }
 
-const abrirFavoritos = () => {
-  if (vista === 'favoritos' && !productoId) {
-    window.history.pushState({}, '', '/');
-    setVista('catalogo');
-    setProductoId(null);
-  } else {
-    window.history.pushState({}, '', '/favoritos');
-    setProductoId(null);
-    setVista('favoritos');
-  }
-
-  window.scrollTo(0, 0);
-};
-
+    window.scrollTo(0, 0);
+  };
 
   const volverCatalogo = () => {
-    const destino = vistaAnterior === 'favoritos' ? '/favoritos' : '/';
+    const destino = vistaAnterior === "favoritos" ? "/favoritos" : "/";
 
-    window.history.pushState({}, '', destino);
+    window.history.pushState({}, "", destino);
 
     setProductoId(null);
     setVista(vistaAnterior);
@@ -157,7 +140,7 @@ const abrirFavoritos = () => {
           <>
             <button
               type="button"
-              className={`favoritos-boton ${vista === 'favoritos' && !productoId ? 'favoritos-boton--activo' : ''}`}
+              className={`favoritos-boton ${vista === "favoritos" && !productoId ? "favoritos-boton--activo" : ""}`}
               onClick={abrirFavoritos}
               aria-label={`Ver favoritos, ${cantidadFavoritos} productos`}
             >
@@ -172,9 +155,7 @@ const abrirFavoritos = () => {
 
               <span>Favoritos</span>
 
-              <span className="favoritos-boton__numero">
-                {cantidadFavoritos}
-              </span>
+              <span className="favoritos-boton__numero">{cantidadFavoritos}</span>
             </button>
 
             <CarritoContador onAbrir={abrirCarrito} />
@@ -184,15 +165,14 @@ const abrirFavoritos = () => {
 
       <main className="tienda">
         {productoId ? (
-          <ProductoIndividual
-            id={productoId}
-            onVolver={volverCatalogo}
-            onAnadido={abrirCarrito}
-          />
-        ) : vista === 'favoritos' ? (
-          <Favoritos
+          <ProductoIndividual id={productoId} onVolver={volverCatalogo} onAnadido={abrirCarrito} />
+        ) : vista === "favoritos" ? (
+          <PanelFavoritos
             onVerProducto={abrirProducto}
-            onAnadido={abrirCarrito}
+            onExplorar={() => {
+              window.history.pushState({}, "", "/");
+              setVista("catalogo");
+            }}
           />
         ) : (
           <CatalogoVista
@@ -228,12 +208,7 @@ const abrirFavoritos = () => {
             if (e.target === e.currentTarget) cerrarCarrito();
           }}
         >
-          <div
-            className="carrito-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Carrito de compras"
-          >
+          <div className="carrito-panel" role="dialog" aria-modal="true" aria-label="Carrito de compras">
             <CarritoResumen onCerrar={cerrarCarrito} />
           </div>
         </div>
