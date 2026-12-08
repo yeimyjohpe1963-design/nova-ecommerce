@@ -7,15 +7,18 @@ import { CarritoProvider } from './features/carrito/CarritoProvider'
 import { FavoritosProvider } from './features/favoritos/FavoritosProvider'
 import { SesionProvider } from './features/cuenta/SesionProvider'
 import { ComparadorProvider } from './features/comparador/ComparadorProvider'
+import { HistorialProvider } from './features/historial/HistorialProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <SesionProvider>
       <FavoritosProvider>
         <ComparadorProvider>
-          <CarritoProvider>
-            <App />
-          </CarritoProvider>
+          <HistorialProvider>
+            <CarritoProvider>
+              <App />
+            </CarritoProvider>
+          </HistorialProvider>
         </ComparadorProvider>
       </FavoritosProvider>
     </SesionProvider>

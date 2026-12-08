@@ -1,5 +1,5 @@
 import { useHistorial } from "./useHistorial";
-import { formatearPrecio } from "../../utils/formato";
+import { formatearUSD } from "../../utils/formato";
 
 export default function PanelHistorial({ onVerProducto, onExplorar }) {
   const { historial, limpiarHistorial } = useHistorial();
@@ -34,26 +34,24 @@ export default function PanelHistorial({ onVerProducto, onExplorar }) {
         <div className="catalogo-grid">
           {historial.map((producto) => (
             <article key={producto.id} className="producto-card">
-              {(producto.imagen || producto.image || producto.thumbnail) && (
+              {(producto.thumbnail || producto.image || producto.imagen) && (
                 <img
-                  src={producto.imagen || producto.image || producto.thumbnail}
-                  alt={producto.nombre || producto.name || producto.title}
+                  src={producto.thumbnail || producto.image || producto.imagen}
+                  alt={producto.title || producto.name || producto.nombre}
                   className="producto-card__imagen"
                 />
               )}
 
               <div className="producto-card__contenido">
                 <span className="producto-card__categoria">
-                  {producto.categoria || producto.category}
+                  {producto.category || producto.categoria}
                 </span>
-                <h3>{producto.nombre || producto.name || producto.title}</h3>
-                {producto.precio != null || producto.price != null ? (
+                <h3>{producto.title || producto.name || producto.nombre}</h3>
+                {(producto.price != null || producto.precio != null) && (
                   <p className="producto-card__precio">
-                    {typeof formatearPrecio === "function"
-                      ? formatearPrecio(producto.precio ?? producto.price)
-                      : `$${producto.precio ?? producto.price}`}
+                    {formatearUSD(producto.price ?? producto.precio)}
                   </p>
-                ) : null}
+                )}
 
                 <button type="button" onClick={() => onVerProducto(producto)}>
                   Ver detalle
