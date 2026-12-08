@@ -83,8 +83,4 @@ nova-ecommerce:favoritos:v1
 | 8   | Simular fallo de lectura o escritura              | Probar `/?falloStorage=lectura` y `window.__NOVA_FALLO_STORAGE__ = 'escritura'`. | Muestra aviso claro de que no se guardarán los cambios y permite añadir/retirar en memoria.   |
 | 9   | Teclado y no interferencia con carrito/comparador | Navegar con `Tab` al corazón y pulsar `Enter`; revisar carrito y comparador.     | Alterna `aria-pressed` sin abrir detalle; carrito (`0`) y comparador (`0/3`) siguen intactos. |
 
-## Capturas para adjuntar en el Pull Request
 
-1. **Lista restaurada tras recargar:** `/favoritos` con 3 productos y DevTools mostrando `nova-ecommerce:favoritos:v1`.
-2. **Estado vacío tras vaciar y recargar:** `/favoritos` mostrando `"No tienes favoritos"` y `Favoritos (0)`.
-3. **Estado de error / almacenamiento no disponible:** banner `role="alert"` visible y favoritos funcionando en memoria.
