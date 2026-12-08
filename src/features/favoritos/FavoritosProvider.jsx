@@ -1,16 +1,18 @@
-import { useCallback, useMemo, useState } from 'react';
-import { FavoritosContext } from './FavoritosContext.js';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { FavoritosContext } from "./FavoritosContext";
 import {
+  guardarFavoritosAlmacenados,
   leerFavoritosAlmacenados,
   normalizarFavorito,
-} from './almacenamientoFavoritos';
+  obtenerAdaptadorFavoritos,
+} from "./almacenamientoFavoritos";
 
 /**
  * Lee y valida el almacenamiento una única vez antes del primer render
  * (inicialización perezosa). Así el estado arranca hidratado y versionEscritura en 0.
  */
-function crearEstadoInicial() {
-  const lectura = leerFavoritosAlmacenados();
+function crearEstadoInicial(adaptador) {
+  const lectura = leerFavoritosAlmacenados(adaptador);
 
   return {
     favoritos: lectura.favoritos,
@@ -20,9 +22,55 @@ function crearEstadoInicial() {
   };
 }
 
-export function FavoritosProvider({ children }) {
+export function FavoritosProvider({ children, adaptador }) {
+  const [adaptadorActivo] = useState(() => adaptador ?? obtenerAdaptadorFavoritos());
+
   // Restauración validada inicial y estado en memoria
-  const [estado, setEstado] = useState(crearEstadoInicial);
+  const [estado, setEstado] = useState(() => crearEstadoInicial(adaptadorActivo));
+
+  // Sincronización de escritura y recuperación ante fallos
+  useEffect(() => {
+    // versionEscritura === 0 significa que aún no hubo cambios del usuario;
+    // evita sobrescribir los favoritos restaurados al iniciar (incluso en StrictMode).
+    if (estado.versionEscritura === 0) {
+      return;
+    }
+
+    let cancelado = false;
+    const resultado = guardarFavoritosAlmacenados(estado.favoritos, adaptadorActivo);
+
+    // Notifica el resultado en microtarea para evitar renders síncronos encadenados.
+    queueMicrotask(() => {
+      if (cancelado) return;
+
+      setEstado((actual) => {
+        if (actual.versionEscritura !== estado.versionEscritura) {
+          return actual;
+        }
+
+        const siguienteEstado = !resultado.ok
+          ? "almacenamiento-no-disponible"
+          : actual.favoritos.length > 0
+            ? "guardado"
+            : "vacio";
+        const siguienteAviso = !resultado.ok ? resultado.aviso : null;
+
+        if (actual.estadoAlmacenamiento === siguienteEstado && actual.aviso === siguienteAviso) {
+          return actual;
+        }
+
+        return {
+          ...actual,
+          estadoAlmacenamiento: siguienteEstado,
+          aviso: siguienteAviso,
+        };
+      });
+    });
+
+    return () => {
+      cancelado = true;
+    };
+  }, [estado.favoritos, estado.versionEscritura, adaptadorActivo]);
 
   const agregar = useCallback((producto) => {
     const favorito = normalizarFavorito(producto);
@@ -103,7 +151,7 @@ export function FavoritosProvider({ children }) {
       if (!Number.isInteger(idNumerico) || idNumerico <= 0) return false;
       return estado.favoritos.some((item) => item.id === idNumerico);
     },
-    [estado.favoritos]
+    [estado.favoritos],
   );
 
   // Dato derivado calculado en cada renderizado (sin estado duplicado)
@@ -136,12 +184,8 @@ export function FavoritosProvider({ children }) {
       alternar,
       vaciar,
       descartarAviso,
-    ]
+    ],
   );
 
-  return (
-    <FavoritosContext.Provider value={valor}>
-      {children}
-    </FavoritosContext.Provider>
-  );
+  return <FavoritosContext.Provider value={valor}>{children}</FavoritosContext.Provider>;
 }
