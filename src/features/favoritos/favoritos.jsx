@@ -3,6 +3,7 @@ import { useCarrito } from '../carrito/useCarrito';
 import { useFavoritos } from './useFavoritos';
 import ProductoCard from '../../components/ProductoCard';
 import './favoritos.css';
+export { default } from './PanelFavoritos';
 
 export default function Favoritos({ onVerProducto, onAnadido }) {
   const {
