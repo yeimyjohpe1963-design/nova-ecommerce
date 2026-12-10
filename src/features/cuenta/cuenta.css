@@ -62,3 +62,42 @@
 div.cuenta-pendiente {
   padding: 0 1.5rem 3rem;
 }
+
+.cuenta-edicion {
+  padding-top: 1rem;
+  border-top: 1px solid #d5d7dd;
+}
+
+.cuenta-acciones {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.cuenta-acciones .checkout-primario {
+  margin-top: 0;
+}
+
+.cuenta-secundario {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #bfc3cb;
+  border-radius: 2px;
+  background: #ffffff;
+  color: var(--compra-texto, #191b24);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cuenta-secundario:hover:not(:disabled) {
+  background: #f2f3f6;
+}
+
+.cuenta-secundario:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

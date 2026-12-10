@@ -1,7 +1,7 @@
 import { useReducer, useMemo, useRef } from 'react';
 import { SesionContext } from './SesionContext';
 import { sesionReducer, estadoInicial, ACCIONES } from './sesionReducer';
-import { iniciarSesion, obtenerPerfil } from '../../services/authService';
+import { iniciarSesion, obtenerPerfil, actualizarUsuario } from '../../services/authService';
 
 export function SesionProvider({ children }) {
   const [sesion, dispatch] = useReducer(sesionReducer, estadoInicial);
@@ -53,6 +53,24 @@ export function SesionProvider({ children }) {
       }
     }
 
+    async function actualizarPerfil({ nombre, correo }) {
+      if (!sesion.usuario?.id || !tokenRef.current) {
+        throw new Error('No hay una sesión activa.');
+      }
+
+      const actualizado = await actualizarUsuario(sesion.usuario.id, {
+        nombre,
+        correo,
+      });
+
+      dispatch({
+        type: ACCIONES.ACTUALIZAR_PERFIL,
+        perfil: actualizado,
+      });
+
+      return actualizado;
+    }
+
     return {
       estado: sesion.estado,
       usuario: sesion.usuario,
@@ -60,6 +78,7 @@ export function SesionProvider({ children }) {
       entrar,
       cerrarSesion,
       verificarSesion,
+      actualizarPerfil,
     };
   }, [sesion]);
 

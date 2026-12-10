@@ -62,3 +62,38 @@ export async function obtenerPerfil(token){
         correo: datos.email,
     };
 }
+
+export async function actualizarUsuario(id, { nombre, correo }){
+    const partes = nombre.trim().split(/\s+/);
+    const firstName = partes[0];
+    const lastName = partes.slice(1).join(' ');
+
+    let respuesta;
+    try{
+        respuesta = await fetch(new URL(`/users/${id}`, BASE_URL), {
+            method: 'PATCH',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                firstName,
+                lastName,
+                email: correo.trim(),
+            }),
+        });
+    } catch{
+        throw crearError('red', 'No hay conexión con el servidor. Intenta de nuevo.');
+    }
+
+    if (!respuesta.ok){
+        if (respuesta.status === 401){
+            throw crearError('sesion-invalida', 'La sesión expiró o no es válida. Vuelve a entrar.');
+        }
+        throw crearError('servidor', `No se pudo actualizar el perfil (HTTP ${respuesta.status}).`);
+    }
+
+    const datos = await respuesta.json();
+    return {
+        id: datos.id ?? id,
+        nombre: `${datos.firstName ?? ''} ${datos.lastName ?? ''}`.trim(),
+        correo: datos.email ?? correo.trim(),
+    };
+}
